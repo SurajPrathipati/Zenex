@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Setup | Zenex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <div class="container">
+        <h1>Test Yourself</h1>
+        <form id="testForm">
+            <label for="topic">Choose a Topic:</label>
+            <select id="topic">
+                <option value="c">C Programming</option>
+                <option value="data-structures">Data Structures</option>
+                <option value="algorithms">Algorithms</option>
+                <option value="operating-systems">Operating Systems</option>
+            </select>
+
+            <label for="level">Difficulty Level:</label>
+            <select id="level">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+
+            <label for="duration">Test Duration (Minutes):</label>
+            <input type="number" id="duration" min="5" max="180" value="30">
+            
+
+
+
+            <button type="submit">Start Test</button>
+        </form>
+
+        <div id="testDetails" class="hidden">
+            <h2>Test Summary</h2>
+            <p><strong>Topic:</strong> <span id="chosenTopic"></span></p>
+            <p><strong>Difficulty Level:</strong> <span id="chosenLevel"></span></p>
+            <p><strong>Duration:</strong> <span id="chosenDuration"></span> minutes</p>
+            <button onclick="startTest()">Confirm & Begin</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

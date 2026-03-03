@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenex | Tutorials</title>
+    <link rel="stylesheet" href="tut.css">
+    <script defer src="tut.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Select Your Branch</h2>
+        <select id="branch">
+            <option value="cse">Computer Science</option>
+            <option value="ece">Electronics & Communication</option>
+            <option value="mech">Mechanical Engineering</option>
+            <option value="Government_Services">Government Services</option>
+        </select>
+        <button onclick="loadTopics()">Next</button>
+    </div>
+
+    <div class="container hidden" id="topics-container">
+        <h2>Select a Topic</h2>
+        <select id="topics"></select>
+        <button onclick="redirectToResources()">Go to Resources</button>
+    </div>
+</body>
+</html>

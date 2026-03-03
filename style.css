@@ -1,0 +1,75 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    width: 50%;
+    margin: auto;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+select, input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+button {
+    background-color: #6828a7;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #6828a7;
+}
+
+.hidden {
+    display: none;
+}
+.question-container {
+    margin-bottom: 20px;
+}
+
+.option-container {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.option-container label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.option-container input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2); /* Makes the radio button slightly bigger */
+}
+
+.option-label {
+    font-weight: bold;
+    margin-right: 5px;
+}

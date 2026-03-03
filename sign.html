@@ -1,0 +1,186 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenex - Sign In/Sign Up</title>
+    
+    <style>
+        @keyframes bgAnimation {
+            0% { background: #ffb300; }
+            50% { background: #0077ff; }
+            100% { background: #ff0080; }
+        }
+
+        body {
+            animation: bgAnimation 6s infinite alternate;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .title-container h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .title-container p {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .toggle {
+            margin-top: 10px;
+            color: blue;
+            cursor: pointer;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-family: 'Poppins', sans-serif;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="title-container">
+        <h1>Zenex</h1>
+        <p>Innovate. Learn. Excel.</p>
+    </div>
+
+    <div class="container" id="authContainer">
+        <h2 id="formTitle">Sign In</h2>
+        <form id="signInForm" onsubmit="return signIn(event)">
+            <input type="text" id="signInUsername" placeholder="Username" required>
+            <input type="password" id="signInPassword" placeholder="Password" required>
+            <button type="submit">Sign In</button>
+        </form>
+
+        <form id="signUpForm" style="display: none;" onsubmit="return signUp(event)">
+            <input type="text" id="signUpUsername" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="signUpPassword" placeholder="Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p class="toggle" onclick="toggleForm()">Don't have an account? Sign Up</p>
+    </div>
+
+    <div class="loading-screen" id="loadingScreen">Loading...</div>
+
+    <script>
+        function toggleForm() {
+            let signInForm = document.getElementById("signInForm");
+            let signUpForm = document.getElementById("signUpForm");
+            let formTitle = document.getElementById("formTitle");
+            let toggleText = document.querySelector(".toggle");
+            
+            if (signInForm.style.display === "none") {
+                signInForm.style.display = "block";
+                signUpForm.style.display = "none";
+                formTitle.textContent = "Sign In";
+                toggleText.textContent = "Don't have an account? Sign Up";
+            } else {
+                signInForm.style.display = "none";
+                signUpForm.style.display = "block";
+                formTitle.textContent = "Sign Up";
+                toggleText.textContent = "Already have an account? Sign In";
+            }
+        }
+
+        function signUp(event) {
+            event.preventDefault();
+            let username = document.getElementById("signUpUsername").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("signUpPassword").value;
+            
+            if (localStorage.getItem(username)) {
+                alert("Username already exists! Try a different one.");
+                return;
+            }
+            
+            localStorage.setItem(username, JSON.stringify({ email, password }));
+            alert("Sign Up Successful! You can now sign in.");
+            toggleForm();
+        }
+
+        function signIn(event) {
+            event.preventDefault();
+            let username = document.getElementById("signInUsername").value;
+            let password = document.getElementById("signInPassword").value;
+            
+            let userData = localStorage.getItem(username);
+            if (!userData) {
+                alert("User not found! Please sign up first.");
+                return;
+            }
+            
+            let { email, password: storedPassword } = JSON.parse(userData);
+            if (password === storedPassword) {
+                document.getElementById("loadingScreen").style.display = "flex";
+                setTimeout(() => {
+                    window.location.href = "dash.html";
+                }, 2000);
+            } else {
+                alert("Incorrect password! Try again.");
+            }
+        }
+    </script>
+</body>
+</html>

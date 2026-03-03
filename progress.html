@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Test Performance</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background: #f4f4f4;
+        }
+        .container {
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 10px;
+            width: 90%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            margin: auto;
+            margin-top: 20px;
+        }
+        .test-list {
+            margin-top: 20px;
+        }
+        .test-list button {
+            display: block;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Test Performance</h2>
+
+    <label>Student Name:</label>
+    <input type="text" id="studentName" placeholder="Enter student name">
+
+    <label>Select Branch:</label>
+    <select id="branch">
+        <option value="">--Select Branch--</option>
+        <option value="CSE">Computer Science</option>
+        <option value="MECH">Mechanical</option>
+        <option value="CIVIL">Civil</option>
+        <option value="EEE">Electrical</option>
+    </select>
+
+    <button onclick="recordMultipleTests()">Generate Test Records</button>
+
+    <h3 id="studentProfile"></h3>
+
+    <div class="test-list" id="testList"></div>
+
+    <h3 id="testTitle"></h3>
+    <div class="chart-container">
+        <canvas id="testPerformanceChart"></canvas>
+    </div>
+
+    <h3>Overall Performance</h3>
+    <div class="chart-container">
+        <canvas id="overallPerformanceChart"></canvas>
+    </div>
+</div>
+
+<script>
+    let studentData = {};
+
+    function recordMultipleTests() {
+        let name = document.getElementById("studentName").value;
+        let branch = document.getElementById("branch").value;
+
+        if (!name || !branch) {
+            alert("Please enter student name and select a branch.");
+            return;
+        }
+
+        if (!studentData[name]) {
+            studentData[name] = { branch: branch, tests: [] };
+        }
+
+        let testResults = {
+            "CSE": ["Data Structures", "Algorithms", "OS", "Networks", "DBMS"],
+            "MECH": ["Thermodynamics", "Fluid Mechanics", "Manufacturing", "Machine Design", "Materials Science"],
+            "CIVIL": ["Structural Analysis", "Geotechnical", "Transportation", "Hydraulics", "Construction Management"],
+            "EEE": ["Circuit Theory", "Power Systems", "Electronics", "Control Systems", "Signals & Systems"]
+        };
+
+        let subjects = testResults[branch];
+        let numTests = Math.floor(Math.random() * 6) + 10;
+
+        studentData[name].tests = [];
+        for (let i = 0; i < numTests; i++) {
+            let testDate = new Date();
+            testDate.setDate(testDate.getDate() - Math.floor(Math.random() * 60));
+            let marks = subjects.map(() => Math.floor(Math.random() * 40) + 60);
+            studentData[name].tests.push({ test: `Test ${i + 1}`, date: testDate.toDateString(), marks: marks });
+        }
+
+        document.getElementById("studentProfile").innerHTML = `Student: <b>${name}</b> | Branch: <b>${branch}</b>`;
+        updateTestList(name, subjects);
+        displayOverallPerformance(name, subjects);
+    }
+
+    function updateTestList(studentName, subjects) {
+        let testListDiv = document.getElementById("testList");
+        testListDiv.innerHTML = "";
+        
+        studentData[studentName].tests.forEach((test, index) => {
+            let button = document.createElement("button");
+            button.innerHTML = `${test.test} - ${test.date}`;
+            button.onclick = () => displayTestPerformance(studentName, subjects, index);
+            testListDiv.appendChild(button);
+        });
+    }
+
+    function displayTestPerformance(studentName, subjects, testIndex) {
+        let test = studentData[studentName].tests[testIndex];
+        document.getElementById("testTitle").innerText = `${test.test} Performance`;
+        
+        let ctx = document.getElementById('testPerformanceChart').getContext('2d');
+        if (window.testChart) {
+            window.testChart.destroy();
+        }
+        
+        window.testChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: subjects,
+                datasets: [{
+                    label: `Marks for ${test.test}`,
+                    data: test.marks,
+                    backgroundColor: 'rgba(255, 99, 132, 0.6)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, suggestedMax: 100 }
+                }
+            }
+        });
+    }
+
+    function displayOverallPerformance(studentName, subjects) {
+        let ctx = document.getElementById('overallPerformanceChart').getContext('2d');
+        if (window.overallChart) {
+            window.overallChart.destroy();
+        }
+
+        let totalMarks = subjects.map((_, subIndex) => 
+            studentData[studentName].tests.reduce((sum, test) => sum + test.marks[subIndex], 0) / studentData[studentName].tests.length
+        );
+
+        window.overallChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: subjects,
+                datasets: [{
+                    label: 'Average Marks per Subject',
+                    data: totalMarks,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, suggestedMax: 100 }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

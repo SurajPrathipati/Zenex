@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenex | Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f0e7e7;
+            padding: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .option {
+            background: #007BFF;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            min-width: 200px;
+            text-align: center;
+        }
+        .option:hover {
+            background: #0056b3;
+        }
+        @media (max-width: 600px) {
+            .dashboard {
+                flex-direction: column;
+                align-items: center;
+            }
+            .option {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Zenex Dashboard</h2>
+        <div class="dashboard">
+            <div class="option" onclick="navigateTo('tut.html')">Tutorials</div>
+            <div class="option" onclick="navigateTo('https://aistudio.instagram.com/ai/992426659173592/?utm_source=share')">Chatbot</div>
+            <div class="option" onclick="navigateTo('index.html')">CYOT</div>
+            <div class="option" onclick="navigateTo('progress.html')">Progress Report</div>
+            <div class="option" onclick="navigateTo('materials.html')">Materials</div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>
