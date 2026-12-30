@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-canvas: 247 249 252;
+    --color-surface: 255 255 255;
+    --color-surface-muted: 241 245 249;
+    --color-surface-elevated: 255 255 255;
+
+    --color-ink: 11 17 33;
+    --color-ink-muted: 71 85 105;
+    --color-ink-subtle: 100 116 139;
+
+    --color-line: 226 232 240;
+
+    --color-brand-violet: 124 58 237;
+    --color-brand-blue: 37 99 235;
+
+    --color-status-ok: 16 185 129;
+    --color-status-warn: 245 158 11;
+    --color-status-error: 239 68 68;
+  }
+
+  .dark {
+    --color-canvas: 6 9 20;
+    --color-surface: 11 17 33;
+    --color-surface-muted: 17 26 49;
+    --color-surface-elevated: 22 33 61;
+
+    --color-ink: 244 247 255;
+    --color-ink-muted: 169 182 209;
+    --color-ink-subtle: 120 135 168;
+
+    --color-line: 30 43 74;
+
+    --color-brand-violet: 139 92 246;
+    --color-brand-blue: 59 130 246;
+
+    --color-status-ok: 52 211 153;
+    --color-status-warn: 251 191 36;
+    --color-status-error: 248 113 113;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply font-sans bg-canvas text-ink transition-colors duration-200;
+  }
+}
+
+.zenex-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(var(--color-line) / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-line) / 0.45) 1px, transparent 1px);
+  background-size: 36px 36px;
+}

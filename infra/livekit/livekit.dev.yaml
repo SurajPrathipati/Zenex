@@ -1,0 +1,15 @@
+# Local development LiveKit configuration for Docker Desktop on Windows.
+# Do NOT use this file in production (production uses infra/livekit/livekit.yaml).
+# Keys are injected via LIVEKIT_KEYS in docker-compose.yml.
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  node_ip: 192.168.0.6
+  use_external_ip: false
+
+logging:
+  level: info

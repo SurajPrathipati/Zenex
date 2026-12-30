@@ -1,0 +1,16 @@
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: true
+redis:
+  address: redis:6379
+# Set keys via LIVEKIT_KEYS env var: "<api_key>: <api_secret>"
+# Configure webhook URL in LiveKit production:
+# webhook:
+#   api_key: "<api_key>"
+#   urls:
+#     - "https://your-domain.com/api/v1/rooms/webhooks/livekit"
+logging:
+  level: info
